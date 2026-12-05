@@ -1,0 +1,17 @@
+﻿name: Renderizar Video Remotion (Nuvem Gratis)
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx remotion render src/index.ts CenaGeladeira out/video.mp4 --concurrency=2 --gl=swiftshader
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-pronto
+          path: out/video.mp4
