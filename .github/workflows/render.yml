@@ -10,7 +10,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npx remotion render src/index.ts CenaGeladeira out/video.mp4 --concurrency=2 --gl=swiftshader
+      - run: npx remotion render src/index.ts CenaGeladeira out/video.mp4 --concurrency=2 --gl=angle
       - uses: actions/upload-artifact@v4
         with:
           name: video-pronto

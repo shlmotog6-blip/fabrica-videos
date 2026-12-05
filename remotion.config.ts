@@ -2,4 +2,4 @@
 
 Config.setVideoImageFormat('jpeg');
 Config.setOverwriteOutput(true);
-Config.setChromiumOpenGlRenderer('swiftshader');
+Config.setChromiumOpenGlRenderer('angle');
