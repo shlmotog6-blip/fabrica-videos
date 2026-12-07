@@ -40,7 +40,7 @@ export const CENAS = [
 
 const CascataCreditos: React.FC = () => {
   const frame = useCurrentFrame();
-  const itens =;
+  const itens = Array.from({ length: 12 }, (_, i) => i);
   return (
     <AbsoluteFill style={{ pointerEvents: 'none', overflow: 'hidden' }}>
       {itens.map((idx) => {
@@ -159,3 +159,4 @@ export const QuackLabVideo: React.FC = () => {
   );
 };
 export default QuackLabVideo;
+
