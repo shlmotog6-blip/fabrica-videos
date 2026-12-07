@@ -1,4 +1,5 @@
-﻿import React from "react";
+﻿import { BadgeMarcaIA } from "./QuackLabThemes";
+import React from "react";
 import {AbsoluteFill, Sequence} from "remotion";
 
 // ------------------------------------------------------------------
@@ -241,4 +242,5 @@ export const QuackLabVideo: React.FC = () => {
 };
 
 export default QuackLabVideo;
+
 
