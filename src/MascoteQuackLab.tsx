@@ -9,42 +9,39 @@ export const MascoteQuackLab: React.FC<{
 }> = ({ personagem = 'pato_explicando', posicao = 'direita' }) => {
   const frame = useCurrentFrame();
   const isNovato = personagem === 'pato_novato';
-  const pos = posicao === 'esquerda' ? { left: 40 }
-    : posicao === 'centro' ? { left: 370 } : { right: 40 };
+  const pos = posicao === 'esquerda' ? { left: 45 }
+    : posicao === 'centro' ? { left: 380 } : { right: 45 };
   const cor = isNovato ? '#FACC15' : '#22C55E';
   const tag = isNovato ? 'NOVATO.EXE' : '@quacklab.ia';
 
-  const shakeX = isNovato ? Math.sin(frame * 1.8) * 4 : 0;
+  const shakeX = isNovato ? Math.sin(frame * 1.8) * 3 : 0;
   const videoSrc = isNovato ? 'mascote/pato_novato.mp4' : 'mascote/pato_senior.mp4';
-  const videoTransform = isNovato ? 'scale(1.44)' : 'scale(1.24) translate(-4%, 4%)';
+  const videoTransform = isNovato
+    ? 'scale(1.62) translateY(6%)'
+    : 'scale(1.32) translate(-3%, 4%)';
 
   return (
     <div style={{
-      position: 'absolute', bottom: 55, width: 340, height: 340,
+      position: 'absolute', bottom: 42, width: 320, height: 320,
       display: 'flex', flexDirection: 'column', alignItems: 'center',
       transform: 'translateX(' + shakeX + 'px)',
-      zIndex: 20, ...pos
+      zIndex: 15, ...pos
     }}>
       <div style={{
-        width: 320, height: 320, overflow: 'hidden',
-        borderRadius: 24,
-        mixBlendMode: 'lighten', display: 'flex',
-        alignItems: 'center', justifyContent: 'center'
+        width: 290, height: 280, overflow: 'hidden',
+        borderRadius: 28, mixBlendMode: 'lighten',
+        display: 'flex', alignItems: 'center', justifyContent: 'center'
       }}>
         <Loop durationInFrames={150}>
           <OffthreadVideo
             src={staticFile(videoSrc)}
             muted
-            style={{
-              width: '100%', height: '100%',
-              objectFit: 'cover',
-              transform: videoTransform
-            }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', transform: videoTransform }}
           />
         </Loop>
       </div>
       <div style={{
-        marginTop: -6, backgroundColor: '#07090E',
+        marginTop: 4, backgroundColor: '#07090E',
         border: '2px solid ' + cor, borderRadius: 8,
         padding: '4px 14px', color: cor, fontFamily: 'monospace',
         fontSize: 20, fontWeight: 'bold'
