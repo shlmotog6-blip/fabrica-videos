@@ -1,15 +1,14 @@
-import React from "react";
+﻿import React from "react";
 import {AbsoluteFill, Sequence} from "remotion";
 
 // ------------------------------------------------------------------
-// Componentes prontos do projeto (nada é desenhado aqui dentro).
-// Se algum export estiver em outro arquivo, ajuste só estas 3 linhas.
+// Componentes prontos do projeto (nada Ã© desenhado aqui dentro).
+// Se algum export estiver em outro arquivo, ajuste sÃ³ estas 3 linhas.
 // ------------------------------------------------------------------
 import {MascoteQuackLab} from "./MascoteQuackLab";
 import {FundoCinemaQuackLab} from "./QuackLabThemes";
 import {
   TopBarQuackLab,
-  BadgeMarcaIA,
   LegendaCinema,
   EfeitoCascataTokens,
   EfeitoCaosTecnico,
@@ -25,50 +24,50 @@ import {
 // QuackLabVideo.tsx | @quacklab.ia | 1080x1920 | 30fps | 1350 frames
 // ============================================================
 
-// false = números conferidos em fontes públicas (padrão).
-// true  = textos e números exatamente como no roteiro original.
+// false = nÃºmeros conferidos em fontes pÃºblicas (padrÃ£o).
+// true  = textos e nÃºmeros exatamente como no roteiro original.
 const USAR_DADOS_ORIGINAIS: boolean = false;
 
 const DADOS = USAR_DADOS_ORIGINAIS
   ? {
-      badgeProvedores: "59 PROVEDORES GRÁTIS",
+      badgeProvedores: "59 PROVEDORES GRÃTIS",
       descricaoRepo: "Roteador aberto que unifica FreeLLMAPI e modelos gratuitos numa chave local",
       topoRede: "COTA AGREGADA GRATUITA",
-      numeroRede: "11,7 BILHÕES",
-      cap4: "Ele junta quase trezentos modelos abertos e soma mais de onze bilhões de tokens grátis!",
-      dest4: "onze bilhões de tokens grátis!",
+      numeroRede: "11,7 BILHÃ•ES",
+      cap4: "Ele junta quase trezentos modelos abertos e soma mais de onze bilhÃµes de tokens grÃ¡tis!",
+      dest4: "onze bilhÃµes de tokens grÃ¡tis!",
       tituloTerminal: "omniroute --start",
       linhasTerminal: [
         "$ npx omniroute@latest",
-        "✔ 59 provedores conectados",
-        "✔ Failover automático ativo",
-        "✔ Custo atual: R$ 0,00",
+        "âœ” 59 provedores conectados",
+        "âœ” Failover automÃ¡tico ativo",
+        "âœ” Custo atual: R$ 0,00",
       ],
-      precoAssinaturas: "R$ 310+/mês",
-      cap6: "Sem cartão de crédito e sem precisar pagar mensalidade cara!",
+      precoAssinaturas: "R$ 310+/mÃªs",
+      cap6: "Sem cartÃ£o de crÃ©dito e sem precisar pagar mensalidade cara!",
       dest6: "sem precisar pagar",
     }
   : {
-      badgeProvedores: "47 PROVEDORES GRÁTIS",
-      descricaoRepo: "Roteador open source (MIT) que reúne centenas de provedores de IA numa única chave local",
-      topoRede: "PROVEDORES DE IA EM UM SÓ ENDPOINT",
+      badgeProvedores: "47 PROVEDORES GRÃTIS",
+      descricaoRepo: "Roteador open source (MIT) que reÃºne centenas de provedores de IA numa Ãºnica chave local",
+      topoRede: "PROVEDORES DE IA EM UM SÃ“ ENDPOINT",
       numeroRede: "412 PROVEDORES",
-      cap4: "Ele junta mais de quatrocentos provedores de IA num endpoint só, e vários têm cota grátis!",
-      dest4: "vários têm cota grátis!",
+      cap4: "Ele junta mais de quatrocentos provedores de IA num endpoint sÃ³, e vÃ¡rios tÃªm cota grÃ¡tis!",
+      dest4: "vÃ¡rios tÃªm cota grÃ¡tis!",
       tituloTerminal: "omniroute",
       linhasTerminal: [
         "$ npm install -g omniroute",
         "$ omniroute",
         "# endpoint local: http://localhost:20128/v1",
-        "# model: auto (failover automático entre provedores)",
+        "# model: auto (failover automÃ¡tico entre provedores)",
       ],
-      precoAssinaturas: "R$ 209,90/mês",
-      cap6: "Sem precisar pagar mensalidade cara: o roteador é grátis e open source!",
+      precoAssinaturas: "R$ 209,90/mÃªs",
+      cap6: "Sem precisar pagar mensalidade cara: o roteador Ã© grÃ¡tis e open source!",
       dest6: "Sem precisar pagar",
     };
 
 /* ------------------------- camadas de layout ------------------------- */
-// Área central dos cards Bento: top 195, left 55, right 55, zIndex 20.
+// Ãrea central dos cards Bento: top 195, left 55, right 55, zIndex 20.
 const AreaCentral: React.FC<{children: React.ReactNode}> = ({children}) => (
   <div style={{position: "absolute", top: 195, left: 55, right: 55, zIndex: 20}}>{children}</div>
 );
@@ -88,7 +87,7 @@ const BaseLegenda: React.FC<{texto: string; destaque: string}> = ({texto, destaq
 
 /* ------------------------- cenas ------------------------- */
 
-// Cena 1 (0–120) | dor: janela esgotada
+// Cena 1 (0â€“120) | dor: janela esgotada
 const Cena1: React.FC = () => (
   <AbsoluteFill>
     <EfeitoCascataTokens textoEtiqueta="-50 TOKENS" />
@@ -100,11 +99,11 @@ const Cena1: React.FC = () => (
       </LinhaBadges>
     </AreaCentral>
     <MascoteQuackLab personagem="pato_novato" posicao="centro" />
-    <BaseLegenda texto="Não dá! Eu abro a IA pra trabalhar e a janela trava em cascata!" destaque="trava em cascata!" />
+    <BaseLegenda texto="NÃ£o dÃ¡! Eu abro a IA pra trabalhar e a janela trava em cascata!" destaque="trava em cascata!" />
   </AbsoluteFill>
 );
 
-// Cena 2 (120–240) | dor: dois planos pagos
+// Cena 2 (120â€“240) | dor: dois planos pagos
 const Cena2: React.FC = () => (
   <AbsoluteFill>
     <AreaCentral>
@@ -117,25 +116,25 @@ const Cena2: React.FC = () => (
       />
     </AreaCentral>
     <MascoteQuackLab personagem="pato_novato" posicao="centro" />
-    <BaseLegenda texto="E pra não travar você precisa pagar mais de duzentos reais todo mês!" destaque="duzentos reais todo mês!" />
+    <BaseLegenda texto="E pra nÃ£o travar vocÃª precisa pagar mais de duzentos reais todo mÃªs!" destaque="duzentos reais todo mÃªs!" />
   </AbsoluteFill>
 );
 
-// Cena 3 (240–420) | solução: repositório
+// Cena 3 (240â€“420) | soluÃ§Ã£o: repositÃ³rio
 const Cena3: React.FC = () => (
   <AbsoluteFill>
     <AreaCentral>
-      <BadgeMarcaIA marca="github" subtexto="REPOSITÓRIO ANTAGONISTA" />
+      <BadgeMarcaIA marca="github" subtexto="REPOSITÃ“RIO ANTAGONISTA" />
       <div style={{marginTop: 24}}>
         <BentoGitHubCard repo="cheaper-inference / OmniRoute" badge={DADOS.badgeProvedores} descricao={DADOS.descricaoRepo} />
       </div>
     </AreaCentral>
     <MascoteQuackLab personagem="pato_explicando" posicao="direita" />
-    <BaseLegenda texto="Você tá pagando assinatura à toa, novato. Olha esse roteador aberto no GitHub!" destaque="roteador aberto no GitHub!" />
+    <BaseLegenda texto="VocÃª tÃ¡ pagando assinatura Ã  toa, novato. Olha esse roteador aberto no GitHub!" destaque="roteador aberto no GitHub!" />
   </AbsoluteFill>
 );
 
-// Cena 4 (420–570) | solução: rede de provedores
+// Cena 4 (420â€“570) | soluÃ§Ã£o: rede de provedores
 const Cena4: React.FC = () => (
   <AbsoluteFill>
     <AreaCentral>
@@ -150,7 +149,7 @@ const Cena4: React.FC = () => (
   </AbsoluteFill>
 );
 
-// Cena 5 (570–720) | solução: terminal
+// Cena 5 (570â€“720) | soluÃ§Ã£o: terminal
 const Cena5: React.FC = () => (
   <AbsoluteFill>
     <AreaCentral>
@@ -161,7 +160,7 @@ const Cena5: React.FC = () => (
   </AbsoluteFill>
 );
 
-// Cena 6 (720–840) | solução: comparativo de custo
+// Cena 6 (720â€“840) | soluÃ§Ã£o: comparativo de custo
 const Cena6: React.FC = () => (
   <AbsoluteFill>
     <AreaCentral>
@@ -172,25 +171,25 @@ const Cena6: React.FC = () => (
   </AbsoluteFill>
 );
 
-// Cena 7 (840–1020) | dor: confusão técnica
+// Cena 7 (840â€“1020) | dor: confusÃ£o tÃ©cnica
 const Cena7: React.FC = () => (
   <AbsoluteFill>
     <EfeitoCaosTecnico />
     <AreaCentral>
-      <BentoQuotaAlert titulo="CONFIGURAÇÃO TÉCNICA" subtitulo="Node.js, portas locais, chaves API e Skills" />
+      <BentoQuotaAlert titulo="CONFIGURAÃ‡ÃƒO TÃ‰CNICA" subtitulo="Node.js, portas locais, chaves API e Skills" />
     </AreaCentral>
     <MascoteQuackLab personagem="pato_novato" posicao="esquerda" />
-    <BaseLegenda texto="Calma aí... Node, servidor local, API Key, Skills... eu já tô ficando até confuso!" destaque="ficando até confuso!" />
+    <BaseLegenda texto="Calma aÃ­... Node, servidor local, API Key, Skills... eu jÃ¡ tÃ´ ficando atÃ© confuso!" destaque="ficando atÃ© confuso!" />
   </AbsoluteFill>
 );
 
-// Cena 8 (1020–1350) | CTA
+// Cena 8 (1020â€“1350) | CTA
 const Cena8: React.FC = () => (
   <AbsoluteFill>
     <AreaCentral>
       <BentoProdutoQuackLab
-        titulo="Guia QuackLab: IA na Prática"
-        itens={["Passo a passo em 60 segundos", "Ordem exata sem enrolação", "Comandos prontos pra colar"]}
+        titulo="Guia QuackLab: IA na PrÃ¡tica"
+        itens={["Passo a passo em 60 segundos", "Ordem exata sem enrolaÃ§Ã£o", "Comandos prontos pra colar"]}
         palavraChave="LABS"
       />
     </AreaCentral>
@@ -199,11 +198,11 @@ const Cena8: React.FC = () => (
   </AbsoluteFill>
 );
 
-/* ------------------------- composição final (1350 frames) ------------------------- */
+/* ------------------------- composiÃ§Ã£o final (1350 frames) ------------------------- */
 export const QuackLabVideo: React.FC = () => {
   return (
     <AbsoluteFill>
-      {/* Fundo: matrix-cyber até o frame 239, blocos-cripto a partir do 240 */}
+      {/* Fundo: matrix-cyber atÃ© o frame 239, blocos-cripto a partir do 240 */}
       <Sequence from={0} durationInFrames={240}>
         <FundoCinemaQuackLab tema="matrix-cyber" />
       </Sequence>
@@ -242,3 +241,4 @@ export const QuackLabVideo: React.FC = () => {
 };
 
 export default QuackLabVideo;
+
